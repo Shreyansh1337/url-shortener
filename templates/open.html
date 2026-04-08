@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Open Short URL</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f8;
+            text-align:center;
+            margin-top:100px;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            width:400px;
+            margin:auto;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin-top:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin-top:15px;
+            background:#28a745;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        a{
+            display:block;
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Open Short URL</h2>
+
+<p>Enter the short code</p>
+
+<form action="/go" method="GET">
+    <input type="text" name="code" placeholder="Enter short code" required>
+    <br>
+    <button type="submit">Open URL</button>
+</form>
+
+<a href="/">Create a short URL</a>
+
+</div>
+
+</body>
+</html>

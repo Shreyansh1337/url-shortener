@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouRL Analytics</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #f9fbfc;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #0f9d9d;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .hero {
+            min-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 4px 4px #323232;
+            border: 2px solid #323232;
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: bold;
+            color: #0f9d9d;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            font-size: 18px;
+            margin: 10px 0;
+            word-break: break-word;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .actions button,
+        .actions a {
+            flex: 1;
+            display: block;
+            text-align: center;
+            padding: 14px;
+            font-size: 16px;
+            background: #0f9d9d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f9d9d;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            display: none;
+            font-weight: 500;
+            z-index: 1000;
+        }
+
+        .footer {
+            background: #0f9d9d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <b>YouRL 🔗</b>
+    <span>Analytics</span>
+</div>
+
+<section class="hero">
+    <div class="card">
+        <div class="title">📊 Analytics</div>
+
+        <div class="stat"><b>Short Code:</b> {{ short_code }}</div>
+        <div class="stat"><b>Original URL:</b> {{ long_url }}</div>
+        <div class="stat"><b>View Count:</b> {{ clicks }}</div>
+        <div class="stat"><b>Created At:</b> {{ created_at }}</div>
+        <div class="stat"><b>Last Accessed:</b> {{ last_accessed }}</div>
+
+        <div class="actions">
+            <button onclick="copyLink()">Copy URL</button>
+            <button onclick="toggleQR('{{ short_code }}')">Show QR</button>
+            <a href="/qr/{{ short_code }}" download>Download QR</a>
+            <a href="/">← Back</a>
+        </div>
+
+        <div id="qrBox" style="display:none; margin-top:20px;">
+            <img id="qrImg" style="max-width:200px;">
+        </div>
+    </div>
+</section>
+
+<div id="toast">Copied!</div>
+
+<div class="footer">
+    © 2026 YouRL 🚀
+</div>
+
+<script>
+function copyLink() {
+    const url = "{{ long_url }}";
+    navigator.clipboard.writeText(url).then(() => {
+        showToast("Copied to clipboard!");
+    });
+}
+
+function toggleQR(code) {
+    const box = document.getElementById("qrBox");
+    const img = document.getElementById("qrImg");
+
+    if (box.style.display === "none") {
+        img.src = "/qr/" + code + "?t=" + new Date().getTime();
+        box.style.display = "block";
+    } else {
+        box.style.display = "none";
+    }
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.innerText = message;
+    toast.style.display = "block";
+    toast.style.opacity = 1;
+
+    setTimeout(() => {
+        toast.style.transition = "opacity 0.5s ease";
+        toast.style.opacity = 0;
+    }, 1500);
+
+    setTimeout(() => {
+        toast.style.display = "none";
+        toast.style.transition = "none";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
